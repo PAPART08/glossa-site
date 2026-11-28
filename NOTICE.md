@@ -52,6 +52,7 @@ Project Gutenberg texts are used under its license (https://www.gutenberg.org/po
 | Harper grammar checker, harper.js 3.2.0 by Automattic (`web/vendor/harper/`) | Apache-2.0 (`web/vendor/harper/LICENSE`) |
 | anthropic (Anthropic Python SDK) | Apache-2.0 |
 | httpx2, httpcore2, idna | BSD-3-Clause |
+| pypdf (PDF import) | BSD-3-Clause |
 | pydantic, pydantic-core, anyio, h11, jiter, truststore, annotated-types, typing-inspection, docstring-parser | MIT |
 | sniffio | MIT or Apache-2.0 |
 | opentelemetry-api | Apache-2.0 |
