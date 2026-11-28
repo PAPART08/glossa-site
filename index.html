@@ -50,6 +50,7 @@
         <a class="btn" data-dl="mac" href="#download">Download for Mac</a>
         <a class="btn btn-quiet" data-dl="win" href="#download">Download for Windows</a>
       </div>
+      <a class="watch-link" href="#video"><span class="play-glyph" aria-hidden="true"></span>Watch the one-minute video</a>
       <ul class="facts">
         <li>Free</li>
         <li>Works offline</li>
@@ -111,6 +112,25 @@
     <h2>You own the books. Finding the right page shouldn’t take the whole morning.</h2>
     <p class="reading">Your commentaries are scattered across an ebook app, a downloads folder and a flash drive. To study one verse, you open each book, search, scroll and lose your place. By the time you’ve found what five writers say about 2 Timothy 2:15, half your study time is gone.</p>
     <p class="reading strong">Glossa reads those books for you and finds the part of each one that covers the passage you’re on.</p>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="film" id="video" aria-labelledby="film-h">
+  <div class="wrap">
+    <h2 id="film-h">See Glossa at work in one minute.</h2>
+    <figure class="film-frame">
+      <div class="film-player">
+        <video id="film-video" controls playsinline preload="none" width="1920" height="1080"
+               poster="assets/video/glossa-demo-poster.jpg" aria-describedby="film-cap">
+          <source src="assets/video/glossa-demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/video/glossa-demo.en.vtt" srclang="en" label="English">
+          <p>Your browser can’t play this video. <a href="assets/video/glossa-demo.mp4">Download it (MP4, 8 MB)</a>.</p>
+        </video>
+        <button class="film-play" type="button" hidden><span class="play-glyph" aria-hidden="true"></span>Play the video</button>
+      </div>
+      <figcaption id="film-cap">Importing books, linking them to 2 Timothy 4:7, asking a question and writing a sermon. Filmed in Glossa with public-domain books. Voice and music made with ElevenLabs. Captions available.</figcaption>
+    </figure>
   </div>
 </section>
 

@@ -118,6 +118,10 @@ section[id] { scroll-margin-top: 72px; }
 .hero-title { font-size: clamp(2.6rem, 1.4rem + 5vw, 5rem); letter-spacing: -0.035em; line-height: 1.02; max-width: 12ch; }
 .hero-lede > p { font-size: 1.1875rem; color: var(--muted); max-width: 46ch; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.watch-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 700; text-decoration: none; }
+.watch-link:hover { text-decoration: underline; }
+.play-glyph { flex: none; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+
 .facts { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; margin: 18px 0 0; color: var(--muted); font-size: .9375rem; }
 .facts li { display: flex; align-items: center; gap: 8px; }
 .facts li::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--apricot); }
@@ -178,7 +182,7 @@ section[id] { scroll-margin-top: 72px; }
 .demo-note { margin-top: 12px; font-size: .875rem; color: var(--muted); }
 
 /* Sections */
-.problem, .how, .features, .who, .private, .download, .faq { padding: var(--section) 0 0; }
+.problem, .film, .how, .features, .who, .private, .download, .faq { padding: var(--section) 0 0; }
 .reading { font-family: var(--serif); font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.375rem); line-height: 1.7; margin-top: 24px; max-width: 62ch; }
 .reading.strong { color: var(--text); }
 .problem h2 { max-width: 24ch; }
@@ -279,6 +283,23 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
 details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
 details p { padding: 0 0 20px; color: var(--muted); max-width: 64ch; }
+
+/* Video */
+.film-frame { margin: 32px 0 0; }
+.film-player { position: relative; border-radius: 14px; overflow: hidden; background: #0A1230; border: 1px solid var(--line); box-shadow: 0 24px 60px -28px rgba(10, 18, 48, .45); }
+.film-player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0A1230; }
+.film-play {
+  position: absolute; left: 50%; bottom: clamp(56px, 14%, 104px); transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 20px;
+  font: 700 1rem var(--sans); color: var(--ink); background: #fff; border: 0; border-radius: 999px;
+  cursor: pointer; white-space: nowrap; box-shadow: 0 8px 24px rgba(10, 18, 48, .3);
+}
+.film-play:hover { background: #EEF0F4; }
+.film-play .play-glyph { border-width: 8px 0 8px 13px; color: var(--cobalt); }
+.film-play[hidden] { display: none; }
+/* Phones show their own play control over the poster. */
+@media (max-width: 600px) { .film-play { display: none; } }
+.film figcaption { margin-top: 12px; font-size: .875rem; color: var(--muted); max-width: 72ch; }
 
 /* Closing */
 .closing { margin-top: var(--section); background: var(--cobalt); color: #fff; padding: clamp(64px, 9vw, 112px) 0; }

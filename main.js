@@ -16,6 +16,15 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // ---- Video: a large play button over the poster; native controls take over once it plays ----
+  var film = document.getElementById("film-video");
+  var filmPlay = document.querySelector(".film-play");
+  if (film && filmPlay) {
+    filmPlay.hidden = false;
+    filmPlay.addEventListener("click", function () { film.play(); });
+    film.addEventListener("play", function () { filmPlay.hidden = true; });
+  }
+
   // ---- Linked-panels demo ----
   var DATA = window.GLOSSA_PASSAGES || {};
   var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
