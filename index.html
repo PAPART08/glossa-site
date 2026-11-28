@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossa: your commentaries, open to the same verse</title>
+<meta name="description" content="Glossa puts the Bible and the commentaries you already own side by side, linked verse by verse. Free for Mac and Windows. Works offline.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Glossa">
+<meta property="og:description" content="Your commentaries, open to the same verse. Free Bible study for the books you own.">
+<meta property="og:image" content="https://papart08.github.io/glossa-site/assets/glossa-social-preview.png">
+<meta property="og:url" content="https://papart08.github.io/glossa-site/">
+<link rel="canonical" href="https://papart08.github.io/glossa-site/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="Glossa home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/glossa-logo-on-dark.svg">
+        <img src="assets/glossa-logo.svg" alt="Glossa" width="132" height="36">
+      </picture>
+    </a>
+    <nav class="head-nav" aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#ask">Ask</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1 class="hero-title">Your commentaries<span class="pn">,</span> open to the same verse<span class="pn">.</span></h1>
+    <div class="hero-lede">
+      <p>Glossa puts the Bible and the commentaries you already own side by side, linked verse by verse. Type a passage once and every book turns to it. Free for Mac and Windows.</p>
+      <div class="cta-row">
+        <a class="btn" data-dl="mac" href="#download">Download for Mac</a>
+        <a class="btn btn-quiet" data-dl="win" href="#download">Download for Windows</a>
+      </div>
+      <ul class="facts">
+        <li>Free</li>
+        <li>Works offline</li>
+        <li>Your books stay on your computer</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- The live demo: three panels linked to one passage -->
+  <div class="wrap demo-wrap">
+    <div class="demo" aria-label="Glossa demo: linked panels">
+      <div class="demo-bar">
+        <form class="demo-go" id="demo-form" autocomplete="off">
+          <label for="demo-ref" class="vh">Passage</label>
+          <input id="demo-ref" name="ref" value="2 tim 2:15" spellcheck="false" aria-describedby="demo-hint">
+          <button type="submit" class="go">Go</button>
+        </form>
+        <div class="demo-try" id="demo-hint">
+          <span>Try</span>
+          <button type="button" data-key="2tim2:15" aria-pressed="true">2 Timothy 2:15</button>
+          <button type="button" data-key="ps23:1">Psalm 23:1</button>
+          <button type="button" data-key="rom8:28">Romans 8:28</button>
+          <button type="button" data-key="isa40:31">Isaiah 40:31</button>
+        </div>
+      </div>
+      <div class="panels" id="panels">
+        <article class="panel" data-bible="BSB">
+          <header class="panel-head"><span class="tab">Berean Standard Bible</span><span class="link-chip" title="Linked to set A">A</span></header>
+          <div class="panel-ref" aria-live="polite"></div>
+          <div class="panel-text" lang="en"></div>
+          <footer class="xrefs"></footer>
+        </article>
+        <article class="panel" data-bible="KJV">
+          <header class="panel-head"><span class="tab">King James Version</span><span class="link-chip" title="Linked to set A">A</span></header>
+          <div class="panel-ref"></div>
+          <div class="panel-text" lang="en"></div>
+        </article>
+        <article class="panel" data-bible="APSD">
+          <header class="panel-head"><span class="tab">Ang Pulong sa Dios</span><span class="link-chip" title="Linked to set A">A</span></header>
+          <div class="panel-ref"></div>
+          <div class="panel-text" lang="ceb"></div>
+        </article>
+        <article class="panel panel-yours">
+          <header class="panel-head"><span class="tab">Your commentaries</span><span class="link-chip" title="Linked to set A">A</span></header>
+          <div class="yours-body">
+            <p class="yours-title">Your books open here, on <span data-ref></span>.</p>
+            <p>Import a folder of EPUBs and every commentary that covers this passage lines up in this column.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="demo-note">Real text from the Bibles that come with Glossa. Pick a passage and every linked panel follows it.</p>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="wrap narrow">
+    <h2>You own the books. Finding the right page shouldn’t take the whole morning.</h2>
+    <p class="reading">Your commentaries are scattered across an ebook app, a downloads folder and a flash drive. To study one verse, you open each book, search, scroll and lose your place. By the time you’ve found what five writers say about 2 Timothy 2:15, half your study time is gone.</p>
+    <p class="reading strong">Glossa reads those books for you and finds the part of each one that covers the passage you’re on.</p>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">From a folder of ebooks to a linked library in three steps.</h2>
+    <ol class="steps">
+      <li>
+        <h3>Bring your books</h3>
+        <p>Point Glossa at a folder. It imports every EPUB and Markdown file inside, subfolders included.</p>
+      </li>
+      <li>
+        <h3>Glossa finds the verses</h3>
+        <p>It reads each book’s headings and verse comments and works out which passage every section covers.</p>
+      </li>
+      <li>
+        <h3>Study one passage everywhere</h3>
+        <p>Type <kbd>2 tim 2:15</kbd>. Every linked panel turns to 2 Timothy 2:15: your Bible, your commentaries, your dictionary.</p>
+      </li>
+    </ol>
+    <p class="aside"><strong>No books yet?</strong> Glossa comes with Bibles, dictionaries and Greek and Hebrew tools. Free Books adds public-domain classics in one click.</p>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <h2 id="feat-h">Everything you need for a passage, in one window.</h2>
+    <dl class="feature-list">
+      <div><dt>Linked panels</dt><dd>Open as many books as you like, side by side. Link them, and they all stay on the same verse as you read.</dd></div>
+      <div><dt>Passage Guide</dt><dd>Every commentary in your library that covers your passage, listed in one place. Click one to open it there.</dd></div>
+      <div><dt>Cross references and word study</dt><dd>Cross references with the verse text, an interlinear with Greek and Hebrew lexicons, and Bible dictionaries one click away.</dd></div>
+      <div><dt>People, places and events</dt><dd>Who is in the passage, where it happens and when, linked to every other verse that mentions them.</dd></div>
+      <div><dt>Highlights and notes</dt><dd>Mark up any book or Bible. Your notes stay tied to the verse, so they come back every time you study it.</dd></div>
+      <div><dt>Sermon editor</dt><dd>Write beside your sources. Drag a quote in, and it keeps a link to its book. Outline, scheduling, version history, and a running length in minutes.</dd></div>
+    </dl>
+    <p class="also">Also: full-text search, bookmarks, saved layouts, a study activity calendar, and Word import for your old sermons.</p>
+  </div>
+</section>
+
+<!-- Ask Library -->
+<section class="ask" id="ask" aria-labelledby="ask-h">
+  <div class="wrap ask-grid">
+    <div class="ask-copy">
+      <p class="optional">Optional</p>
+      <h2 id="ask-h">Ask a question. Get an answer from your own books, with the page to prove it.</h2>
+      <p>Type a question like “Who are the sons of God in Genesis 6?” Glossa finds what your commentaries say, and Claude writes an answer from those passages only. Every sentence carries a numbered citation. Click one and the book opens at that paragraph.</p>
+      <p>If your books don’t cover something, it says so. It doesn’t fill the gap with guesses from the internet.</p>
+      <ul class="ticks">
+        <li>Ask follow-ups, and it remembers the conversation.</li>
+        <li>Limit it to commentaries on one book, one author or a set you choose.</li>
+        <li>Copy a bibliography of the books it cited.</li>
+      </ul>
+      <p class="fine">Uses your own Claude account or Anthropic API key. Only the passages picked for each question are sent, never whole books. Everything else in Glossa works without it.</p>
+    </div>
+    <figure class="answer" aria-label="Example answer with citations">
+      <div class="q">What does the Bible mean by providence?</div>
+      <p class="a">
+        Providence is God’s preserving and governing of all things<button class="cite" type="button" aria-describedby="c1" data-cite="c1">1</button>.
+        It reaches the natural world, animals, the affairs of nations and individuals, and even people’s free actions<button class="cite" type="button" data-cite="c1">1</button>.
+        Sin is not caused by God; it happens by his permission and is limited, restrained and overruled for good, as with Joseph in Genesis 50:20<button class="cite" type="button" aria-describedby="c2" data-cite="c2">2</button>.
+      </p>
+      <div class="cite-pop" id="cite-pop" role="tooltip" hidden></div>
+      <ol class="sources">
+        <li id="c1" data-quote="“…God’s preserving and governing all things by means of second causes.”"><cite>Easton’s Bible Dictionary</cite>, “Providence”</li>
+        <li id="c2" data-quote="“God does not cause or approve of sin, but only limits, restrains, overrules it for good.”"><cite>Easton’s Bible Dictionary</cite>, “Providence”</li>
+      </ol>
+      <figcaption>Example answer, cited from a dictionary included with Glossa. Hover or tap a number to see the quoted words.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Who it's for -->
+<section class="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h">Made for people who open the Word every week.</h2>
+    <div class="who-grid">
+      <div><h3>Pastors</h3><p>Go from passage to sermon in one window. Your commentaries on the left, your draft on the right, every quote linked back to its source.</p></div>
+      <div><h3>Bible college and seminary students</h3><p>Use the commentaries your school assigns, cite them properly, and keep your notes with the verse.</p></div>
+      <div><h3>Bible study leaders</h3><p>Prepare Sunday school or a small group study in an evening, not a weekend.</p></div>
+      <div><h3>Churches with tight budgets</h3><p>No subscription and no fees. Glossa runs on the laptop you have, without internet.</p></div>
+    </div>
+    <p class="ceb" lang="ceb">Naa pud ang Biblia sa Cebuano: <em>Ang Pulong sa Dios</em> ug <em>Balaan nga Bibliya</em>.</p>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="private" aria-labelledby="priv-h">
+  <div class="wrap private-grid">
+    <div>
+      <h2 id="priv-h">Your study stays yours.</h2>
+      <p>Glossa runs on your computer, not in the cloud. There’s no account to make and nothing to sign in to. Your books, notes, highlights and sermons stay on your computer.</p>
+    </div>
+    <ul class="priv-list">
+      <li><strong>Works offline.</strong> Read, search, highlight and write sermons with no internet at all.</li>
+      <li><strong>Goes online only when you ask:</strong> to answer a question with Ask, or to download a free book.</li>
+      <li><strong>One daily update check</strong> asks for the latest version number and sends nothing about you. You can turn it off.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Included + download -->
+<section class="download" id="download" aria-labelledby="dl-h">
+  <div class="wrap">
+    <h2 id="dl-h">Free, and ready to study the day you install it.</h2>
+    <div class="dl-grid">
+      <div class="included">
+        <h3>Included with Glossa</h3>
+        <ul>
+          <li><strong>Bibles:</strong> Berean Standard Bible, King James Version, and two Cebuano Bibles, <em>Ang Pulong sa Dios</em> and <em>Balaan nga Bibliya</em></li>
+          <li><strong>Dictionaries and topical indexes:</strong> Easton’s, Smith’s, the International Standard Bible Encyclopedia, Nave’s and Torrey’s</li>
+          <li><strong>Greek and Hebrew:</strong> interlinear text and lexicons</li>
+          <li><strong>Cross references, people, places and events</strong></li>
+          <li><strong>Free Books:</strong> one-click downloads of public-domain classics by Andrew Murray, R. A. Torrey, A. B. Simpson (including his <em>Christ in the Bible</em> commentaries), Smith Wigglesworth and more</li>
+        </ul>
+      </div>
+      <div class="platforms">
+        <div class="platform">
+          <h3>Mac</h3>
+          <p>Apple silicon (M1 or later), macOS 12 or later</p>
+          <a class="btn" data-dl="mac" href="#">Download for Mac (.dmg)</a>
+        </div>
+        <div class="platform">
+          <h3>Windows</h3>
+          <p>64-bit Windows 10 or 11</p>
+          <a class="btn" data-dl="win" href="#">Download for Windows (installer)</a>
+        </div>
+        <p class="fine">Prefer not to install on Windows? <a data-dl="zip" href="#">Download the .zip</a> and run it from any folder. Glossa updates itself, and your library and notes are kept.</p>
+        <p class="price">Free. No subscription, no account, no ads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>Does Glossa come with commentaries?</summary><p>No commercial ones. Glossa is built for the books you already own. It includes Bibles, dictionaries and Greek and Hebrew tools, and Free Books adds public-domain classics in one click.</p></details>
+    <details><summary>What file types can I import?</summary><p>EPUB, Markdown and plain text. PDF, MOBI and AZW3 aren’t supported yet.</p></details>
+    <details><summary>Can I import books I bought on Kindle or another store?</summary><p>Only if the file is DRM-free. Glossa can’t open books with copy protection. Many publishers sell DRM-free EPUBs; check the product page. Please import only books you have the right to use.</p></details>
+    <details><summary>Do I need the internet?</summary><p>Only to download Glossa, to download Free Books, and for Ask. Everything else works offline.</p></details>
+    <details><summary>Is Ask required? Does it cost anything?</summary><p>Ask is optional. It uses your own Claude account or Anthropic API key, so any cost is between you and Anthropic. The rest of Glossa is free.</p></details>
+    <details><summary>Why does my Mac or Windows warn me when I open it?</summary><p>Glossa isn’t signed by Apple or Microsoft yet, so the first launch shows a warning. On a Mac, open System Settings, then Privacy &amp; Security, and click Open Anyway. On Windows, click More info, then Run anyway. You only do this once.</p></details>
+    <details><summary>Is there a phone or iPad version?</summary><p>Not yet. Glossa runs on Mac and Windows.</p></details>
+    <details><summary>Where are my notes kept? Can I back them up?</summary><p>In your user folder on your computer. Back up that folder, and your library, notes and sermons come with it.</p></details>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="wrap">
+    <h2>Your library is already on your shelf. Let’s open it.</h2>
+    <p>Download Glossa, point it at your books, and type the passage you’re preaching this Sunday.</p>
+    <div class="cta-row">
+      <a class="btn btn-light" data-dl="mac" href="#download">Download for Mac</a>
+      <a class="btn btn-light-quiet" data-dl="win" href="#download">Download for Windows</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <div>
+      <img src="assets/glossa-mark.svg" alt="" width="28" height="28">
+      <p><strong>Glossa</strong>. Free Bible study for the books you own.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/PAPART08/glossa-site/blob/main/NOTICE.md">Credits and licenses</a>
+    </nav>
+    <p class="legal">Glossa’s code is under the MIT License. Bundled Bibles, dictionaries and data keep their own licenses, listed under Credits. Glossa includes no copyrighted commentaries. Demo text: BSB and KJV (public domain); <em>Ang Pulong sa Dios</em>, Biblica Open Cebuano (CC BY-SA 4.0); cross references from OpenBible.info (CC BY).</p>
+  </div>
+</footer>
+
+<script src="assets/passages.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
