@@ -1,0 +1,34 @@
+{
+  "_comment": "Read by Glossa's Settings > Support Glossa (crlib/support.py). The app bundles a fallback copy in web/support/support.json; keep both the same.",
+  "version": 1,
+  "message": "Glossa is free, and every reading and study feature stays free. If it helps your study or your preaching, you can support its work with a one-time gift of any amount.",
+  "suggested": {
+    "usd": 15,
+    "php": 500,
+    "label": "Suggested: $15 / ₱500, one time. Pay what you want."
+  },
+  "methods": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "kind": "qr",
+      "region": "Philippines",
+      "qr_url": "https://raw.githubusercontent.com/PAPART08/glossa-site/main/assets/support-maya-qr.png",
+      "qr_local": "/support/maya-qr.png",
+      "note": "Scan with Maya, GCash or any bank app that reads InstaPay QR codes."
+    }
+  ],
+  "org": {
+    "title": "For churches and schools",
+    "price": "Suggested $50–100 / ₱2,500–5,000 per year",
+    "items": [
+      "Installed for your class or staff",
+      "Setup help",
+      "A public-domain library pack",
+      "A Glossa workshop"
+    ],
+    "contact_label": "Get in touch",
+    "contact_url": ""
+  },
+  "page_url": "https://papart08.github.io/glossa-site/support/"
+}

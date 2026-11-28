@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Glossa</title>
+<meta name="description" content="Glossa is free. If it helps your study or preaching, you can support its work with a one-time gift of any amount.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://papart08.github.io/glossa-site/support/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .sup { padding: var(--section) 0; max-width: 760px; }
+  .sup h1 { margin: 0 0 16px; }
+  .sup .amt { font-weight: 700; }
+  .sup-methods { display: flex; flex-wrap: wrap; gap: 24px; margin: 28px 0 40px; }
+  .sup-methods figure { margin: 0; }
+  .sup-methods img { width: 200px; height: 200px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .sup-methods figcaption { margin-top: 8px; color: var(--muted); font-size: .95em; }
+  .sup-org { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; background: var(--surface); }
+  .sup-org h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .sup-org ul { color: var(--muted); }
+  .sup-note { color: var(--muted); font-size: .95em; margin-top: 28px; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../" aria-label="Glossa home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/glossa-logo-on-dark.svg">
+        <img src="../assets/glossa-logo.svg" alt="Glossa" width="132" height="36">
+      </picture>
+    </a>
+    <nav class="head-nav" aria-label="Page">
+      <a href="../#features">Features</a>
+      <a href="../#faq">FAQ</a>
+      <a class="btn btn-small" href="../#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap sup">
+  <h1>Support Glossa</h1>
+  <p id="msg">Glossa is free, and every reading and study feature stays free. If it helps your study or your preaching, you can support its work with a one-time gift of any amount.</p>
+  <p class="amt" id="amt">Suggested: $15 / ₱500, one time. Pay what you want.</p>
+
+  <div class="sup-methods" id="methods">
+    <figure><img src="../assets/support-maya-qr.png" alt="Maya QR code"><figcaption><strong>Maya</strong> · Philippines</figcaption></figure>
+  </div>
+
+  <section class="sup-org" id="org">
+    <h2>For churches and schools</h2>
+    <p class="amt">Suggested $50–100 / ₱2,500–5,000 per year</p>
+    <ul>
+      <li>Installed for your class or staff</li>
+      <li>Setup help</li>
+      <li>A public-domain library pack</li>
+      <li>A Glossa workshop</li>
+    </ul>
+    <a class="btn" id="contact" href="#" hidden>Get in touch</a>
+  </section>
+
+  <p class="sup-note">Giving is on the honour system. Nothing in Glossa is locked, and nothing is checked. In the app, Settings → Support Glossa has the same options.</p>
+</main>
+
+<script>
+// Same content as the app: support.json is the one source of truth.
+fetch("../support.json").then((r) => r.json()).then((d) => {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  document.getElementById("msg").textContent = d.message;
+  if (d.suggested?.label) document.getElementById("amt").textContent = d.suggested.label;
+  document.getElementById("methods").innerHTML = (d.methods || []).map((m) => m.kind === "qr"
+    ? `<figure><img src="../assets/${esc(String(m.qr_url).split("/").pop())}" alt="${esc(m.name)} QR code"><figcaption><strong>${esc(m.name)}</strong>${m.region ? " · " + esc(m.region) : ""}</figcaption></figure>`
+    : `<p><a class="btn" href="${esc(m.url)}" rel="noopener">${esc(m.label || m.name)}</a></p>`).join("");
+  if (d.org?.contact_url) Object.assign(document.getElementById("contact"), { href: d.org.contact_url, hidden: false });
+}).catch(() => {});
+</script>
+</body>
+</html>
