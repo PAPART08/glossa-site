@@ -76,5 +76,7 @@ fetch("../support.json").then((r) => r.json()).then((d) => {
   if (d.org?.contact_url) Object.assign(document.getElementById("contact"), { href: d.org.contact_url, hidden: false });
 }).catch(() => {});
 </script>
+<!-- Visit counts: GoatCounter, no cookies, no personal data. Stats: https://glossa.goatcounter.com -->
+<script data-goatcounter="https://glossa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

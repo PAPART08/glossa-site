@@ -7,7 +7,11 @@
   document.querySelectorAll("[data-dl]").forEach(function (a) {
     var f = FILES[a.getAttribute("data-dl")];
     // Hero and closing buttons scroll to the download section; the ones there download.
-    if (a.closest("#download")) a.href = RELEASE + f;
+    if (a.closest("#download")) {
+      a.href = RELEASE + f;
+      // Each installer click shows up in GoatCounter as an event, e.g. "download-mac".
+      a.setAttribute("data-goatcounter-click", "download-" + a.getAttribute("data-dl"));
+    }
   });
 
   // Header rule once the page scrolls
