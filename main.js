@@ -14,12 +14,6 @@
     }
   });
 
-  // Header rule once the page scrolls
-  var head = document.querySelector(".site-head");
-  var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
   // ---- Video: a large play button over the poster; native controls take over once it plays ----
   var film = document.getElementById("film-video");
   var filmPlay = document.querySelector(".film-play");
@@ -31,7 +25,7 @@
 
   // ---- Linked-panels demo ----
   var DATA = window.GLOSSA_PASSAGES || {};
-  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".gp"));
   var form = document.getElementById("demo-form");
   var input = document.getElementById("demo-ref");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".demo-try button"));
@@ -86,15 +80,15 @@
         var verses = p.bibles[bible] || [];
         var html = "";
         if (bible === "KJV" && p.kjvTitle) html += '<div class="title">' + esc(p.kjvTitle) + "</div>";
-        verses.forEach(function (v) {
+        verses.filter(function (v) { return v[0] >= p.verse - 1; }).forEach(function (v) {
           html += '<div class="v' + (v[0] === p.verse ? " on" : "") + '"><sup>' + v[0] + "</sup>" + verseHTML(v[1]) + "</div>";
         });
-        var text = panel.querySelector(".panel-text");
-        text.innerHTML = html;
+        var text = panel.querySelector(".gp-text");
+        text.innerHTML = '<div class="ui ui-verses">' + html + "</div>";
         // Like the app: the panel scrolls so the linked verse sits at the top, with a line of the one before.
         var on = text.querySelector(".v.on");
-        text.scrollTop = on ? Math.max(0, on.offsetTop - text.offsetTop - 30) : 0;
-        panel.querySelector(".panel-ref").textContent = p.chapter;
+        text.scrollTop = 0;
+        panel.querySelector(".gp-ref").textContent = p.chapter;
         var x = panel.querySelector(".xrefs");
         if (x) x.innerHTML = "<b>Cross references for " + esc(p.ref) + "</b>" +
           p.xrefs.map(function (r) { return "<span>" + esc(r) + "</span>"; }).join(", ");
@@ -121,17 +115,6 @@
     c.addEventListener("click", function () { show(c.getAttribute("data-key")); });
   });
   show("2tim2:15");
-
-  // Heavy-weight Plus Jakarta Sans sets a wide gap before a closing period or comma; pull it in on headings.
-  document.querySelectorAll("h2").forEach(function (h) {
-    var t = h.lastChild;
-    if (t && t.nodeType === 3 && /[.,]$/.test(t.nodeValue)) {
-      var p = document.createElement("span");
-      p.className = "pn"; p.textContent = t.nodeValue.slice(-1);
-      t.nodeValue = t.nodeValue.slice(0, -1);
-      h.appendChild(p);
-    }
-  });
 
   // ---- Citation popover in the Ask example ----
   var pop = document.getElementById("cite-pop");
