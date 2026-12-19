@@ -122,3 +122,7 @@
 @media (min-width: 1024px) { .ask-frame { height: 100%; } }
 .shot-frame { aspect-ratio: 5 / 4; }
 @media (max-width: 639px) { .answer .a { font-size: 16px; } .answer { padding: 16px; } }
+
+/* the hero headline shrinks with its column, so "commentaries" never splits across two lines */
+.hero__text { container-type: inline-size; width: 100%; }
+.hero__text h1 { font-size: min(var(--t-h1), 15cqi); }
