@@ -1,7 +1,7 @@
 # Glossa website
 
 The landing page for Glossa, a free Bible study app for the commentaries you already own.
-It is published with GitHub Pages at https://papart08.github.io/glossa-site/.
+It is published with GitHub Pages at https://glossabible.online/.
 Downloads are on the [Releases](https://github.com/PAPART08/glossa-site/releases/latest) page.
 
 Plain HTML, CSS and JavaScript, with no build step. To preview it locally:
