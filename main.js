@@ -1,9 +1,10 @@
 (function () {
   "use strict";
 
-  // Download links: the public release on the site repo.
+  // Download links: the public release on the site repo. These are the website's own copies of the installers;
+  // installed copies of Glossa update from Glossa-mac.dmg and Glossa-windows-setup.exe, so the two count apart.
   var RELEASE = "https://github.com/PAPART08/glossa-site/releases/latest/download/";
-  var FILES = { mac: "Glossa-mac.dmg", win: "Glossa-windows-setup.exe", zip: "Glossa-windows.zip" };
+  var FILES = { mac: "Glossa-for-Mac.dmg", win: "Glossa-for-Windows-setup.exe", zip: "Glossa-for-Windows.zip" };
   document.querySelectorAll("[data-dl]").forEach(function (a) {
     var f = FILES[a.getAttribute("data-dl")];
     // Hero and closing buttons scroll to the download section; the ones there download.
