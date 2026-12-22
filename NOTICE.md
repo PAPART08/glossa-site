@@ -25,6 +25,10 @@ same CC BY-SA 4.0 license.
 | Theographic Bible Metadata, Robert Rouse | CC BY-SA 4.0 | https://github.com/robertrouse/theographic-bible-metadata |
 | OpenBible.info Bible Geocoding Data | CC BY 4.0 | https://github.com/openbibleinfo/Bible-Geocoding-Data |
 | OpenBible.info Cross References (`data/cross-references.zip`) | CC BY | https://www.openbible.info/labs/cross-references/ |
+| UBS Dictionary of the Greek New Testament and Semantic Dictionary of Biblical Hebrew, © United Bible Societies (`sense` in `data/original.db`) | CC BY-SA 4.0 | https://github.com/ubsicap/ubs-open-license |
+| MACULA Greek Linguistic Datasets, © Biblica, Inc. — "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/" (`word_sense`, `referent` in `data/original.db`) | CC BY 4.0 | https://github.com/Clear-Bible/macula-greek/ |
+| MACULA Hebrew Linguistic Datasets, © Biblica, Inc. — "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/" (`word_sense`, `referent` in `data/original.db`) | CC BY 4.0 | https://github.com/Clear-Bible/macula-hebrew/ |
+| Bisaya interlinear (`ceb_tok`, `ceb_link` in `data/original.db`): each Greek/Hebrew word linked to the Cebuano ULB word(s) that translate it, made by Glossa's machine word alignment of the CebULB text and the STEPBible data above | CC BY-SA 4.0 | made by Glossa |
 
 STEPBible asks that copies of its source files not be posted elsewhere, so that people always get the latest
 corrections. This app ships only the databases built from them. Get the files from the link above.
